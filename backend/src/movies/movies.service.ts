@@ -14,7 +14,9 @@ export class MoviesService {
 
   async create(createMovieDto: CreateMovieDto) {
     const movie = this.moviesRepository.create(createMovieDto);
-    return this.moviesRepository.save(movie);
+    const newMovie = await this.moviesRepository.save(movie);
+    console.log('Movie added:', newMovie);
+    return newMovie;
   }
 
   async findAll() {
